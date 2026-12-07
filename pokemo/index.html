@@ -8,7 +8,9 @@
 <link rel="preload" as="image" href="art/bg-title.webp">
 <link rel="preload" as="image" href="art/orbs.webp">
 <style>
-:root{--fr-bg:#141c3a;--fr-line:#6f86d6;--fr-ink:#0a0e27;--fr-gold:#ffd84a}
+/* 框的配色：外金白、內深底。--fr-ink＝最外圈描邊與內圈間隙；--fr-line＝主線；--fr-line2＝內圈暗金；次級框（列、按鈕、頁籤）用 --sf-* */
+:root{--fr-bg:#101733;--fr-ink:#070a16;--fr-line:#f3e6bd;--fr-line2:#a98a4e;--fr-gold:#ffd84a;--fr-text:#fff6d8;
+  --sf-bg:#1b2550;--sf-hi:#2c3a78;--sf-pri:#4a4a86;--sf-warn:#6e2433;--sf-warn-line:#e08a98}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
 html,body{margin:0;height:100%;background:#070a14;color:#eef1ff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;border-radius:10px;padding:10px 16px;background:#2b3a67;cursor:pointer}
@@ -47,6 +49,19 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 #sMap{background:#000}
 #mapView{position:relative;flex:1;min-height:0;overflow:hidden}
 #mapCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* 區域色溫＋邊緣暗角：純 CSS 效果層（canvas 之上、HUD 之下、不吃觸控）。::before＝色溫（mix-blend-mode），::after＝暗角；
+   換圖時 loadMap 設 data-fx（主題由地圖的地磚圖集推導，沒有專屬地磚的用一般），不在每幀繪圖裡做任何事 */
+#mapFx{position:absolute;inset:0;pointer-events:none;
+  --fx-c:#ffe29a;--fx-o:.16;--fx-bm:soft-light;--fx-v:.28;--fx-vc:#0a0710}
+#mapFx::before,#mapFx::after{content:"";position:absolute;inset:0;transition:opacity .4s,background-color .4s}
+#mapFx::before{background-color:var(--fx-c);opacity:var(--fx-o);mix-blend-mode:var(--fx-bm)}
+#mapFx::after{background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,var(--fx-vc) 100%);opacity:var(--fx-v)}
+#mapFx[data-fx=ember]{--fx-c:#ff7a2a;--fx-o:.2;--fx-bm:overlay;--fx-v:.34}
+#mapFx[data-fx=coast]{--fx-c:#5ad2ff;--fx-o:.14;--fx-bm:screen;--fx-v:.28}
+#mapFx[data-fx=marsh]{--fx-c:#66805a;--fx-o:.2;--fx-bm:multiply;--fx-v:.38}
+#mapFx[data-fx=sky]{--fx-c:#d4e8ff;--fx-o:.15;--fx-bm:screen;--fx-v:.24}
+#mapFx[data-fx=abyss]{--fx-c:#8a60e0;--fx-o:.2;--fx-bm:multiply;--fx-v:.55;--fx-vc:#05021a}
+@media (prefers-reduced-motion:reduce){#mapFx::before,#mapFx::after{transition:none}}
 #dbgBox{position:absolute;left:4px;bottom:4px;z-index:5;max-width:calc(100% - 8px);box-sizing:border-box;padding:3px 6px;border-radius:6px;background:#000b;color:#cfe8ff;font:10px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;pointer-events:none}
 #sMap:not(.pt) #dbgBox{bottom:auto;top:calc(var(--top) + 40px)}   /* 橫向：操作鈕疊在左下，改放地名下方 */
 #hud{position:absolute;top:var(--top);left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
@@ -103,13 +118,13 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 /* battle */
 #sBattle{background:linear-gradient(#1c2a55,#101728 55%)}
 #bTop{position:relative;flex:1;min-height:0;padding:var(--top) 12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
-#eInfo{width:100%;font-size:14px}
+#eInfo{width:100%;font-size:14px;padding:3px 10px}   /* 面板框見「統一框」 */
 #eSprWrap{position:relative;margin:2px 0}
 #foeWrap{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0a0e27cc;z-index:5}
 #foeWrap.on{display:flex}
 .foes{display:flex;gap:8px;justify-content:center;align-items:flex-end}
 .foe{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px;border-radius:10px;border:2px solid transparent}
-#foeBoard{width:min(62vw,250px);aspect-ratio:6/5;border-radius:10px;background:#141a3a}
+#foeBoard{width:min(62vw,250px);aspect-ratio:6/5;border-radius:4px;background:#141a3a;box-shadow:0 0 0 2px var(--fr-ink),0 0 0 3px var(--fr-line2)}
 #foeCombo{margin-top:6px;font-size:22px;font-weight:900;color:#ffd84a;min-height:30px;text-shadow:0 2px 4px #000}
 #eCd{position:absolute;right:-26px;top:-4px;background:#d63b4b;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;border:2px solid #fff}
 #bMsg{min-height:38px;font-size:14px;text-align:center;color:#dfe6ff;display:flex;align-items:center}
@@ -130,11 +145,11 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 @keyframes rdy{from{filter:brightness(1)}to{filter:brightness(1.35)}}
 #bTeamRow{display:flex;gap:3px;padding:4px 0;justify-content:center;min-height:56px;flex:1}
 .tm{width:46px;cursor:pointer;border-radius:8px;padding:1px 0;display:flex;flex-direction:column;align-items:center;font-size:10px;gap:1px}
-#bBars{padding:2px 12px;display:flex;flex-direction:column;gap:3px}
-#bTimerBox{height:8px;margin:4px 8px 4px;background:#0a0f20;border-radius:6px;overflow:hidden}
+#bBars{margin:0 8px;padding:3px 10px;display:flex;flex-direction:column;gap:3px}
+#bTimerBox{height:8px;margin:5px 8px 3px;background:#0a0f20;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--fr-line2),0 0 0 3px var(--fr-ink)}
 #bTimer{display:block;height:100%;width:100%;background:linear-gradient(#ffe27a,#ff9d2e)}
 .boardWrap{margin:auto auto 0;width:100%;max-width:calc((100vh - 330px)*1.2);max-width:calc((100dvh - 330px)*1.2);min-width:280px;padding:0 0 calc(6px + env(safe-area-inset-bottom));position:relative}
-#bBoard{display:block;width:100%}
+#bBoard{display:block;width:100%;box-shadow:0 0 0 2px var(--fr-ink),0 0 0 3px var(--fr-line2)}   /* 只用外擴 shadow，尺寸與觸控不變 */
 #bTeamWrap{display:flex;align-items:center;gap:4px;padding:0 6px}
 #bRun{padding:8px 10px;font-size:13px;background:#5a2b3a;flex:none}
 .pop{position:absolute;left:50%;font-weight:900;font-size:26px;text-shadow:0 2px 4px #000;pointer-events:none;animation:popup .9s ease-out forwards;z-index:5}
@@ -148,10 +163,10 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 #dlg{position:absolute;left:0;right:0;bottom:0;display:none;padding:12px 12px calc(16px + env(safe-area-inset-bottom));z-index:20;background:linear-gradient(transparent,#000a 25%)}
 #dlg.on{display:block}
 body.ptmap #dlg{bottom:var(--padh,260px);padding-bottom:12px}
-/* 統一框：不透明底、2px 外框線、內側再一圈細線、小圓角 */
-#dlgBox,#modal .box,#hudName,#toast,#padInfo{background:var(--fr-bg);border:2px solid var(--fr-line);border-radius:6px;box-shadow:inset 0 0 0 2px var(--fr-ink),inset 0 0 0 3px #6f86d655}
+/* 統一框：深底；2px 金白主線（border）；最外圈 2px 深色描邊（外擴 shadow，不佔版面）；內側隔 2px 深色間隙再一條 1px 暗金線 */
+#dlgBox,#modal .box,#hudName,#toast,#padInfo,#bMsg,#eInfo,#bBars{background:var(--fr-bg);color:var(--fr-text);border:2px solid var(--fr-line);border-radius:4px;box-shadow:0 0 0 2px var(--fr-ink),0 5px 14px 2px #000a,inset 0 0 0 2px var(--fr-ink),inset 0 0 0 3px var(--fr-line2)}
 #dlgBox{padding:14px;min-height:110px;position:relative;font-size:16px;line-height:1.6}
-#dlgName{position:absolute;top:-14px;left:14px;background:var(--fr-bg);border:2px solid var(--fr-line);border-radius:6px;box-shadow:inset 0 0 0 1px var(--fr-ink);color:var(--fr-gold);padding:0 10px;font-size:13px;font-weight:700}
+#dlgName{position:absolute;top:-14px;left:14px;background:var(--fr-line);border:2px solid var(--fr-ink);border-radius:4px;box-shadow:inset 0 0 0 1px var(--fr-line2);color:var(--fr-ink);padding:0 10px;font-size:13px;font-weight:700}
 #dlgP{position:absolute;right:14px;bottom:calc(100% - 4px);height:150px;display:none;pointer-events:none;filter:drop-shadow(0 3px 5px #000b)}
 #dlgNext{position:absolute;right:12px;bottom:6px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -163,31 +178,34 @@ body.ptmap #dlg{bottom:var(--padh,260px);padding-bottom:12px}
 #modal .row{display:flex;width:100%;gap:8px;align-items:center;text-align:left;margin-top:6px}
 body.ptmap #modal{bottom:var(--padh,260px)}   /* 直向地圖：留出下方操作面板，十字鍵與 A/B 仍可按 */
 /* 選項列：選單裡的按鈕共用外觀；游標（.cur）左側顯示金色 ▶，位置先預留避免文字跳動 */
-#modal .btns button,#modal .row{border-radius:6px;background:#26325d;box-shadow:inset 0 0 0 1px #3b4a7c}
-#modal .btns button.pri{background:#3b55d6;box-shadow:inset 0 0 0 1px #8fa4ff;font-weight:700}
-#modal .btns button.warn{background:#7a2b3a;box-shadow:inset 0 0 0 1px #c46a7a}
+/* 次級框：底色深一階＋1px 暗金線＋4px 圓角（選單、背包、戰鬥的小元件共用） */
+#modal .btns button,#modal .row,#bagTabs button,#bagBody button,#bagClose,.mrow,#bRun,#bTeamRow .tm,#modal .note,#bagBody .note{border-radius:4px;background:var(--sf-bg);color:var(--fr-text);box-shadow:inset 0 0 0 1px var(--fr-line2)}
+#modal .btns button.pri,#bagBody button.pri,#bagClose.pri{background:var(--sf-pri);box-shadow:inset 0 0 0 1px var(--fr-line),inset 0 0 0 2px var(--fr-ink),inset 0 0 0 3px var(--fr-line2);font-weight:700}
+#modal .btns button.warn,#bagBody button.warn,#bRun{background:var(--sf-warn);box-shadow:inset 0 0 0 1px var(--sf-warn-line)}
+#modal .btns button:disabled,#bagBody button:disabled{opacity:.45}
 #modal .btns button::before,#modal .row::before{content:"\25B6";display:inline-block;flex:none;width:1em;margin-right:4px;font-size:12px;color:transparent}
-#modal .btns button.cur,#modal .row.cur{box-shadow:inset 0 0 0 2px var(--fr-gold)}
+#modal .btns button.cur,#modal .row.cur{box-shadow:inset 0 0 0 2px var(--fr-gold),0 0 8px #ffd84acc;filter:brightness(1.3)}
 #modal .btns button.cur::before,#modal .row.cur::before{color:var(--fr-gold)}
 #fade{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a95c0;font-size:14px;letter-spacing:2px;background:#000;opacity:0;pointer-events:none;transition:opacity .28s;z-index:40}
 #fade.on{opacity:1;pointer-events:auto}
 
 /* bag */
 #sBag{background:#0e1428}
-#sBag.ov{bottom:var(--padh,260px);z-index:10;overflow:hidden;border:2px solid var(--fr-line);border-radius:6px}   /* 直向：疊在遊戲視窗上，面板留著 */
+#sBag.ov{bottom:var(--padh,260px);z-index:10;overflow:hidden;border:2px solid var(--fr-line);border-radius:4px;box-shadow:0 0 0 2px var(--fr-ink)}   /* 直向：疊在遊戲視窗上，面板留著 */
+#sBag.ov::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:2px;box-shadow:inset 0 0 0 2px var(--fr-ink),inset 0 0 0 3px var(--fr-line2)}   /* 內圈：子元件有底色會蓋住 inset，改用覆蓋層 */
 body.bagov #toast{z-index:12}
 #bagTabs{display:flex;gap:2px;padding:var(--top) 6px 0;overflow-x:auto;touch-action:pan-x;flex:none}
-#bagTabs button{flex:1;min-width:54px;padding:8px 4px;border-radius:6px 6px 0 0;background:#1a2447;font-size:13px}
-#bagTabs button.on{background:#3b55d6;font-weight:700}
-#bagBody{flex:1;padding:10px;background:#17213f}
+#bagTabs button{flex:1;min-width:54px;padding:8px 4px;border-radius:4px 4px 0 0;font-size:13px}
+#bagTabs button.on{background:var(--sf-hi);box-shadow:inset 0 0 0 1px var(--fr-line);font-weight:700;color:var(--fr-gold)}
+#bagBody{flex:1;padding:10px;background:#0b1026}
 #bagClose{margin:8px;padding:12px}
-.mrow{display:flex;gap:10px;align-items:center;background:#202c55;border-radius:12px;padding:8px;margin-bottom:8px}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px;margin-bottom:8px}
 .mi{flex:1;font-size:13px;line-height:1.5}
 .ma{display:flex;flex-direction:column;gap:4px}
 .ma button{padding:4px 10px;font-size:12px}
 #bagBody button,#bagClose{border-radius:6px}
-#bagBody button.cur,#bagClose.cur{box-shadow:inset 0 0 0 2px var(--fr-gold)}   /* 游標：金色框（小按鈕空間有限，不放 ▶） */
-#bagBody>button::before,#bagClose::before{content:"B6";display:inline-block;width:1em;margin-right:6px;font-size:12px;color:transparent}   /* 寬按鈕預留 ▶ 位置，免得文字跳動 */
+#bagBody button.cur,#bagClose.cur{box-shadow:inset 0 0 0 2px var(--fr-gold),0 0 8px #ffd84acc;filter:brightness(1.3)}   /* 游標：金色框（小按鈕空間有限，不放 ▶） */
+#bagBody>button::before,#bagClose::before{content:"\25B6";display:inline-block;width:1em;margin-right:6px;font-size:12px;color:transparent}   /* 寬按鈕預留 ▶ 位置，免得文字跳動 */
 #bagBody>button.cur::before,#bagClose.cur::before{color:var(--fr-gold)}
 .tag{display:inline-block;padding:0 6px;border-radius:8px;font-size:11px;color:#fff;margin:0 3px}
 .rar{color:#ffd84a;font-size:12px}
@@ -211,7 +229,7 @@ body.bagov #toast{z-index:12}
 #bTop[data-bg=marsh]{background-image:linear-gradient(#0a0e2755,#101728 96%),var(--bg-marsh)}
 #bTop[data-bg=sky]{background-image:linear-gradient(#0a0e2755,#101728 96%),var(--bg-sky)}
 #bTop[data-bg=abyss]{background-image:linear-gradient(#0a0e2755,#101728 96%),var(--bg-abyss)}
-#bMsg{background:#0008;border-radius:10px;padding:4px 10px}
+#bMsg{padding:4px 10px}
 .tunebox{background:#202c55;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;line-height:1.7}
 .tunebox input{width:76px;display:inline-block;padding:4px 6px;margin:0 4px;text-align:center}
 </style>
@@ -228,7 +246,7 @@ body.bagov #toast{z-index:12}
   </div>
 
   <div id="sMap" class="screen">
-    <div id="mapView"><canvas id="mapCv"></canvas></div>
+    <div id="mapView"><canvas id="mapCv"></canvas><div id="mapFx"></div></div>
     <div id="hud"><span id="hudName"></span><button id="btnBag">背包</button></div>
     <div id="pad">
       <div id="padInfo"><button id="padTeam"><div id="padMons"></div><div id="padHpRow"><div class="bar green"><i id="padHp"></i></div><small id="padHpTxt"></small></div></button><button id="padBag">背包</button></div>
@@ -1099,6 +1117,7 @@ function loadMap(id){
   if(!MAPS[id])id='grass';
   CURID=id;CUR=MAPS[id];MW=CUR.w;MH=CUR.h;NPCS=CUR.npcs;map=buildMapData(CUR);tileCacheClear();   // 換圖：地面快取全部作廢
   if(P)P.map=id;
+  $('#mapFx').dataset.fx=(/^tiles_(\w+)$/.exec((CUR.art&&CUR.art.tiles)||'')||[0,'normal'])[1];   // 效果層主題：取地磚圖集的後綴（coast／ember／marsh／sky／abyss），其餘＝一般
 }
 const refreshMap=()=>{map=buildMapData(CUR);tileCacheClear()};   // 劇情旗標改變後重算圖塊（map 只會在這兩處整張重建，快取一併作廢）
 const artKey=k=>(CUR&&CUR.art&&CUR.art[k])||k;

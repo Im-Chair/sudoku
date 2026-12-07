@@ -8,6 +8,7 @@
 <link rel="preload" as="image" href="art/bg-title.webp">
 <link rel="preload" as="image" href="art/orbs.webp">
 <style>
+:root{--fr-bg:#141c3a;--fr-line:#6f86d6;--fr-ink:#0a0e27;--fr-gold:#ffd84a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
 html,body{margin:0;height:100%;background:#070a14;color:#eef1ff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;border-radius:10px;padding:10px 16px;background:#2b3a67;cursor:pointer}
@@ -50,13 +51,13 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 #sMap:not(.pt) #dbgBox{bottom:auto;top:calc(var(--top) + 40px)}   /* 橫向：操作鈕疊在左下，改放地名下方 */
 #hud{position:absolute;top:var(--top);left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 #hud *{pointer-events:auto}
-#hudName{background:#0009;padding:6px 12px;border-radius:20px;font-size:14px}
+#hudName{padding:6px 12px;font-size:14px}
 #hud button{padding:8px 16px;background:#0009;border:1px solid #fff4}
 /* 掌機式操作面板：直向（#sMap.pt）時在遊戲視窗下方、不透明；橫向／桌機時半透明疊在畫面左下、右下 */
 #pad{position:relative;flex:none;height:var(--padh,260px);box-sizing:border-box;padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#1b2650,#0e1430);border-top:3px solid #3b4a7c;touch-action:none;user-select:none;-webkit-user-select:none}
 #sMap.pt #pad{padding-top:calc(12px + 74px)}
 #sMap.pt #btnBag{display:none}
-#padInfo{display:none;position:absolute;left:14px;right:14px;top:10px;height:64px;box-sizing:border-box;padding:6px 8px 6px 12px;align-items:center;gap:10px;border:1px solid #3b4a7c;border-radius:14px;background:#0a0f26;box-shadow:inset 0 2px 8px #000a}
+#padInfo{display:none;position:absolute;left:14px;right:14px;top:10px;height:64px;box-sizing:border-box;padding:6px 8px 6px 12px;align-items:center;gap:10px}
 #sMap.pt #padInfo{display:flex}
 #padTeam{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left}
 #padMons{display:flex;gap:4px;min-width:0}
@@ -86,7 +87,7 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 .rb.dn{filter:brightness(1.35);transform:scale(.94)}
 #btnA{right:0;top:6px;width:68px;height:68px;font-size:26px}
 #btnB{left:0;top:62px;width:58px;height:58px;font-size:22px}
-#toast{position:absolute;left:50%;top:calc(var(--top) + 50px);transform:translateX(-50%);background:#000c;padding:8px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;left:50%;top:calc(var(--top) + 50px);transform:translateX(-50%);padding:8px 16px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
 
 /* starter */
@@ -147,24 +148,36 @@ body.btn-art #sTitle button::before,body.btn-art #sTitle button::after{display:n
 #dlg{position:absolute;left:0;right:0;bottom:0;display:none;padding:12px 12px calc(16px + env(safe-area-inset-bottom));z-index:20;background:linear-gradient(transparent,#000a 25%)}
 #dlg.on{display:block}
 body.ptmap #dlg{bottom:var(--padh,260px);padding-bottom:12px}
-#dlgBox{background:#141c3acc;border:2px solid #6f86d6;border-radius:14px;padding:14px;min-height:110px;position:relative;font-size:16px;line-height:1.6}
-#dlgName{position:absolute;top:-14px;left:14px;background:#3b55d6;border-radius:10px;padding:2px 12px;font-size:13px;font-weight:700}
+/* 統一框：不透明底、2px 外框線、內側再一圈細線、小圓角 */
+#dlgBox,#modal .box,#hudName,#toast,#padInfo{background:var(--fr-bg);border:2px solid var(--fr-line);border-radius:6px;box-shadow:inset 0 0 0 2px var(--fr-ink),inset 0 0 0 3px #6f86d655}
+#dlgBox{padding:14px;min-height:110px;position:relative;font-size:16px;line-height:1.6}
+#dlgName{position:absolute;top:-14px;left:14px;background:var(--fr-bg);border:2px solid var(--fr-line);border-radius:6px;box-shadow:inset 0 0 0 1px var(--fr-ink);color:var(--fr-gold);padding:0 10px;font-size:13px;font-weight:700}
 #dlgP{position:absolute;right:14px;bottom:calc(100% - 4px);height:150px;display:none;pointer-events:none;filter:drop-shadow(0 3px 5px #000b)}
 #dlgNext{position:absolute;right:12px;bottom:6px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
 #modal{position:absolute;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:30;padding:18px}
 #modal.on{display:flex}
-#modal .box{background:#17213f;border:2px solid #5d74c8;border-radius:16px;padding:16px;width:100%;max-height:88%;overflow-y:auto;touch-action:pan-y}
+#modal .box{padding:16px;width:100%;max-height:88%;overflow-y:auto;touch-action:pan-y}
 #modal .box h3{margin:0 0 8px}
 #modal .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-#modal .row{display:flex;width:100%;gap:8px;align-items:center;text-align:left;margin-top:6px;background:#26325d}
+#modal .row{display:flex;width:100%;gap:8px;align-items:center;text-align:left;margin-top:6px}
+body.ptmap #modal{bottom:var(--padh,260px)}   /* 直向地圖：留出下方操作面板，十字鍵與 A/B 仍可按 */
+/* 選項列：選單裡的按鈕共用外觀；游標（.cur）左側顯示金色 ▶，位置先預留避免文字跳動 */
+#modal .btns button,#modal .row{border-radius:6px;background:#26325d;box-shadow:inset 0 0 0 1px #3b4a7c}
+#modal .btns button.pri{background:#3b55d6;box-shadow:inset 0 0 0 1px #8fa4ff;font-weight:700}
+#modal .btns button.warn{background:#7a2b3a;box-shadow:inset 0 0 0 1px #c46a7a}
+#modal .btns button::before,#modal .row::before{content:"\25B6";display:inline-block;flex:none;width:1em;margin-right:4px;font-size:12px;color:transparent}
+#modal .btns button.cur,#modal .row.cur{box-shadow:inset 0 0 0 2px var(--fr-gold)}
+#modal .btns button.cur::before,#modal .row.cur::before{color:var(--fr-gold)}
 #fade{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a95c0;font-size:14px;letter-spacing:2px;background:#000;opacity:0;pointer-events:none;transition:opacity .28s;z-index:40}
 #fade.on{opacity:1;pointer-events:auto}
 
 /* bag */
 #sBag{background:#0e1428}
+#sBag.ov{bottom:var(--padh,260px);z-index:10;overflow:hidden;border:2px solid var(--fr-line);border-radius:6px}   /* 直向：疊在遊戲視窗上，面板留著 */
+body.bagov #toast{z-index:12}
 #bagTabs{display:flex;gap:2px;padding:var(--top) 6px 0;overflow-x:auto;touch-action:pan-x;flex:none}
-#bagTabs button{flex:1;min-width:54px;padding:8px 4px;border-radius:10px 10px 0 0;background:#1a2447;font-size:13px}
+#bagTabs button{flex:1;min-width:54px;padding:8px 4px;border-radius:6px 6px 0 0;background:#1a2447;font-size:13px}
 #bagTabs button.on{background:#3b55d6;font-weight:700}
 #bagBody{flex:1;padding:10px;background:#17213f}
 #bagClose{margin:8px;padding:12px}
@@ -172,6 +185,10 @@ body.ptmap #dlg{bottom:var(--padh,260px);padding-bottom:12px}
 .mi{flex:1;font-size:13px;line-height:1.5}
 .ma{display:flex;flex-direction:column;gap:4px}
 .ma button{padding:4px 10px;font-size:12px}
+#bagBody button,#bagClose{border-radius:6px}
+#bagBody button.cur,#bagClose.cur{box-shadow:inset 0 0 0 2px var(--fr-gold)}   /* 游標：金色框（小按鈕空間有限，不放 ▶） */
+#bagBody>button::before,#bagClose::before{content:"B6";display:inline-block;width:1em;margin-right:6px;font-size:12px;color:transparent}   /* 寬按鈕預留 ▶ 位置，免得文字跳動 */
+#bagBody>button.cur::before,#bagClose.cur::before{color:var(--fr-gold)}
 .tag{display:inline-block;padding:0 6px;border-radius:8px;font-size:11px;color:#fff;margin:0 3px}
 .rar{color:#ffd84a;font-size:12px}
 .dimm{opacity:.45}
@@ -460,24 +477,86 @@ function importCode(c){try{const o=JSON.parse(decodeURIComponent(escape(atob(c.t
 
 /* ================= 介面工具 ================= */
 let cur='sTitle',mapPortrait=false,mapStale=false;
-function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));cur=id;
+let bagOv=false;   // 直向地圖時背包以疊層開在遊戲視窗上（cur 仍是 sMap、面板留著）；任何 show() 都會收掉疊層狀態
+function show(id){
+  if(bagOv){bagOv=false;$('#sBag').classList.remove('ov');document.body.classList.remove('bagov');$('#padBag').textContent='背包'}
+  document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));cur=id;
   if(id==='sMap'&&mapStale){mapStale=false;resizeMap()}   // 離開地圖期間視窗大小變過：回來時重算版面
   document.body.classList.toggle('ptmap',id==='sMap'&&mapPortrait)}
 async function fade(on){$('#fade').classList.toggle('on',on);await sleep(300)}
 let toastT=0;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)}
-function modal(html,btns=[{t:'確定',c:'pri'}]){
+/* 選單游標：有「範圍」——#modal 開著時範圍是 #modal；否則背包開著時範圍是背包（#bagBody 內的按鈕＋#bagClose）。
+   十字鍵／鍵盤移動、A／Enter 確認、B／Esc 返回；手指直接點按鈕照舊 */
+let modalT=0,bagT=0;const menuCurs={modal:null,bag:null};
+const modalOn=()=>$('#modal').classList.contains('on');
+const bagOn=()=>$('#sBag').classList.contains('on');
+const menuScope=()=>modalOn()?'modal':bagOn()?'bag':null;   // 兩者同時開著時 modal 優先
+const menuRoot=s=>s==='modal'?$('#modal'):$('#sBag');
+function menuTargets(s){
+  const L=s==='bag'?[...$('#bagBody').querySelectorAll('button'),$('#bagClose')]:[...$('#modal').querySelectorAll('button')];
+  return L.filter(b=>!b.disabled&&(b.offsetWidth>0||b.offsetHeight>0));
+}
+function menuSet(b,s){
+  menuRoot(s).querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));
+  menuCurs[s]=b;if(b){b.classList.add('cur');b.scrollIntoView({block:'nearest'})}
+}
+function menuInit(s){   // 初始位置：modal＝內容區第一個按鈕，沒有就 .btns 的 .pri，再沒有就第一個按鈕；背包＝該頁第一個按鈕，沒有就「返回地圖」
+  const T=menuTargets(s);
+  if(s==='bag'){menuSet(T.find(b=>b.id!=='bagClose')||T[0]||null,s);return}
+  const inBtns=b=>!!b.closest('.btns');
+  menuSet(T.find(b=>!inBtns(b))||T.find(b=>b.classList.contains('pri'))||T[0]||null,s);
+}
+function menuEnsure(s){   // 內容被重繪或按鈕失效時游標不能消失
+  const c=menuCurs[s];
+  if(c&&menuRoot(s).contains(c)&&c.classList.contains('cur')&&menuTargets(s).includes(c))return;
+  menuInit(s);
+}
+function menuMove(d,rep){   // d：0 下 1 上 2 左 3 右；依螢幕位置找該方向最近的按鈕；rep＝按住連發（背包切頁只在第一下）
+  const s=menuScope();if(!s)return;
+  if(s==='bag'){const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))ae.blur()}   // 螢幕十字鍵不會讓輸入框失焦
+  menuEnsure(s);const mc=menuCurs[s];if(!mc)return;
+  const c=mc.getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2;
+  let best=null,bs=1e9;
+  for(const b of menuTargets(s)){
+    if(b===mc)continue;
+    const r=b.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
+    let p,q;
+    if(d<2){p=d===0?dy:-dy;q=Math.abs(dx);if(p<=4)continue}
+    else{p=d===3?dx:-dx;q=Math.abs(dy);if(p<=4||q>(c.height+r.height)/2*.6)continue}   // 左右只在同一列內找
+    const sc=p+q*2;if(sc<bs){bs=sc;best=b}
+  }
+  if(best){menuSet(best,s);return}
+  if(s==='bag'){   // 該方向沒有目標：上下捲動內容（圖鑑、殘卷沒有按鈕）；左右切頁籤
+    if(d<2){const e=$('#bagBody');e.scrollBy(0,(d===0?1:-1)*Math.round(e.clientHeight*.4))}
+    else if(!rep)bagTabGo(d===3?1:-1);
+  }
+}
+function menuConfirm(){   // 同一下按鍵剛開出選單／背包時不確認
+  const s=menuScope();if(!s)return;
+  if(performance.now()-(s==='modal'?modalT:bagT)<220)return;
+  menuEnsure(s);const c=menuCurs[s];if(c)c.click();
+}
+function menuBack(){   // modal：只點「返回」類按鈕，找不到就不做事，絕不誤觸確定；背包：等同「返回地圖」
+  const s=menuScope();if(!s)return;
+  if(s==='bag'){$('#bagClose').click();return}
+  const bs=[...$('#modal').querySelectorAll('.btns button')].filter(b=>!b.disabled);
+  const b=bs.find(x=>x.dataset.esc)||bs.find(x=>/^(取消|關閉|返回|離開|算了|不要|不用)/.test(x.textContent.trim()));
+  if(b)b.click();
+}
+new MutationObserver(()=>{if(modalOn())menuEnsure('modal')}).observe($('#modal'),{childList:true,subtree:true});
+function modal(html,btns=[{t:'確定',c:'pri',esc:true}]){
   return new Promise(res=>{
     const m=$('#modal');
-    m.innerHTML=`<div class="box">${html}<div class="btns">${btns.map((b,i)=>`<button data-i="${i}" class="${b.c||''}">${b.t}</button>`).join('')}</div></div>`;
-    m.classList.add('on');
+    m.innerHTML=`<div class="box">${html}<div class="btns">${btns.map((b,i)=>`<button data-i="${i}" class="${b.c||''}"${b.esc?' data-esc="1"':''}>${b.t}</button>`).join('')}</div></div>`;
+    m.classList.add('on');modalT=performance.now();menuInit('modal');
     m.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;m.classList.remove('on');res(+b.dataset.i)};
   });
 }
 async function pickMon(title,list){ // list: 怪物實例陣列，回傳索引或 -1
-  const rows=list.map((m,i)=>{const sp=SP[m.id],s=st(m);return `<button class="row" data-i="${i}">${spr(sp,40)}<div class="mi"><b>${sp.name}</b> Lv${m.lv}<span class="tag" style="background:${ATTRC[sp.attr]}">${ATTR[sp.attr]}</span><br><small>HP ${s.hp} 攻 ${s.atk} 回 ${s.rec}</small></div></button>`}).join('');
+  const rows=list.map((m,i)=>{const sp=SP[m.id],s=st(m);return `<button class="row" data-i="${i+1}">${spr(sp,40)}<div class="mi"><b>${sp.name}</b> Lv${m.lv}<span class="tag" style="background:${ATTRC[sp.attr]}">${ATTR[sp.attr]}</span><br><small>HP ${s.hp} 攻 ${s.atk} 回 ${s.rec}</small></div></button>`}).join('');
   const r=await modal(`<h3>${title}</h3>${rows}`,[{t:'取消'}]);
-  return r>=list.length?-1:r;
+  return r-1;   // 「取消」的索引是 0，怪物列從 1 起算，免得取消被當成選第一隻
 }
 /* 對話：lines 為字串或 [說話者,內容] */
 function say(lines){
@@ -497,9 +576,9 @@ function say(lines){
       if(pos<full.length){clearInterval(timer);pos=full.length;txt.textContent=full;return}
       i++;if(i>=lines.length){clearInterval(timer);$('#dlgP').style.display='none';d.classList.remove('on');d.onclick=null;removeEventListener('keydown',onKey);res()}else showLine();
     };
-    // 桌機：Enter／空白鍵等同點一下對話框。先取消預設並放掉焦點，免得同一下又按到留有焦點的按鈕
+    // 桌機：Enter／空白鍵／X／Esc 等同點一下對話框。先取消預設並放掉焦點，免得同一下又按到留有焦點的按鈕
     const onKey=e=>{
-      if((e.key!=='Enter'&&e.key!==' ')||e.repeat||$('#modal').classList.contains('on'))return;
+      if(!['Enter',' ','x','X','Escape'].includes(e.key)||e.repeat||$('#modal').classList.contains('on'))return;
       e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();next();
     };
     d.onclick=next;addEventListener('keydown',onKey);
@@ -1772,7 +1851,7 @@ if(MAP_DEBUG){
 }
 /* ===== 格子移動（寶可夢式）：主角永遠站在格子中心，一步一格，補間平滑；連按時步與步無縫銜接 ===== */
 const FRAMES=[1,0,1,2];   // 走路動畫格；一步換兩格（雙數步用前兩格、單數步用後兩格）
-function wantDir(){return G.padDir>=0?G.padDir:G.kd.length?G.kd[G.kd.length-1]:-1}   // 十字鍵以手指所在方向為準；鍵盤以最後按下的為準
+function wantDir(){if(modalOn())return -1;return G.padDir>=0?G.padDir:G.kd.length?G.kd[G.kd.length-1]:-1}   // 十字鍵以手指所在方向為準；鍵盤以最後按下的為準
 function facingTarget(){   // 面前那一格可互動的東西：NPC／告示牌／泉水／門
   const tx=Math.floor(P.x)+DX[G.face],ty=Math.floor(P.y)+DY[G.face];
   const n=npcAtTile(tx,ty);if(n)return{npc:n,tx,ty,show:true};
@@ -1810,8 +1889,12 @@ function padSync(force){
   $('#padMons').innerHTML=P.team.map(m=>spr(SP[m.id],36)).join('');
   $('#padHp').style.width=clamp(P.hpFrac*100,0,100)+'%';$('#padHpTxt').textContent=`HP ${hp}/${mx}`;
 }
-$('#padTeam').onclick=()=>{if(!G.lock){bagTab='team';openBag()}};
-$('#padBag').onclick=()=>{if(!G.lock)openBag()};
+$('#padTeam').onclick=()=>{if(!G.lock&&!modalOn()){bagTab='team';openBag()}};
+$('#padBag').onclick=()=>{
+  if(modalOn())return;
+  if(bagOv){if(performance.now()-bagT>220)$('#bagClose').click();return}   // 背包疊層開著：面板的背包鈕＝關閉背包
+  if(!G.lock)openBag();
+};
 function moveStep(dt){
   if(G.lock){   // 事件／背包接手：走到一半就直接落在目標格，不留在格子之間
     if(G.st){P.x=G.st.tx+.5;P.y=G.st.ty+.5;G.st=null}
@@ -1861,7 +1944,16 @@ function moveStep(dt){
 /* ================= 十字鍵／A·B 鈕／鍵盤 ================= */
 (function(){
   const dp=$('#dpad');let pid=null;
-  function setDir(d){G.padDir=d;dp.dataset.d=d}
+  // 選單（或背包）開著時，十字鍵改移游標：方向剛按下或改變時移一格，按住超過 350ms 後每 140ms 連續移
+  let repT=0,repI=0;
+  function setDir(d){
+    const old=G.padDir;G.padDir=d;dp.dataset.d=d;
+    if(d===old)return;
+    clearTimeout(repT);clearInterval(repI);
+    if(d<0||!menuScope())return;
+    menuMove(d);
+    repT=setTimeout(()=>{repI=setInterval(()=>{if(G.padDir!==d||!menuScope())clearInterval(repI);else menuMove(d,true)},140)},350);
+  }
   function fromEvent(e){
     const r=dp.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
     if(Math.hypot(dx,dy)<14)return -1;   // 中心死區
@@ -1886,14 +1978,33 @@ function moveStep(dt){
     el.addEventListener('contextmenu',e=>e.preventDefault());
   };
   hold(A,pressA,()=>{});
-  hold(B,()=>{G.runBtn=true},()=>{G.runBtn=false});
+  hold(B,()=>{
+    if(menuScope()){menuBack();return}   // 選單／背包：B＝返回，不跑步
+    const d=$('#dlg');if(d.classList.contains('on')){if(d.onclick)d.onclick();return}   // 對話：B＝翻頁
+    G.runBtn=true;
+  },()=>{G.runBtn=false});
   function pressA(){
-    if($('#modal').classList.contains('on'))return;
+    if(menuScope()){menuConfirm();return}
     const d=$('#dlg');
     if(d.classList.contains('on')){if(d.onclick)d.onclick();return}
     if(cur==='sMap'&&!G.lock)G.act=performance.now();
   }
   const DK={ArrowDown:0,s:0,ArrowUp:1,w:1,ArrowLeft:2,a:2,ArrowRight:3,d:3};
+  // 選單／背包開著：方向鍵／WASD 移游標，Enter／空白／Z 確認，X／Esc／Backspace 返回；用 capture 先攔，焦點在輸入框時不攔
+  addEventListener('keydown',e=>{
+    if(!menuScope())return;
+    const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    const k=e.key,lk=k.toLowerCase();
+    const dir=k in DK?DK[k]:lk in DK?DK[lk]:-1;
+    const ok=k==='Enter'||k===' '||lk==='z',back=lk==='x'||k==='Escape'||k==='Backspace';
+    if(dir<0&&!ok&&!back)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();   // 免得按鈕留著焦點，空白／Enter 又原生點一次
+    if(dir>=0)menuMove(dir,e.repeat);
+    else if(e.repeat)return;
+    else if(ok)menuConfirm();
+    else menuBack();
+  },true);
   addEventListener('keydown',e=>{
     const k=e.key,lk=k.toLowerCase();G.keys[k]=true;G.keys[lk]=true;
     if(cur!=='sMap')return;
@@ -1969,7 +2080,7 @@ async function interactTile(t,tx,ty){
     await say(['泉水冰冰涼涼的。夥伴們的體力都恢復了。']);
     const dest=P.springs.filter(id=>id!==CURID&&MAPS[id]);
     if(dest.length){   // 走過的療癒泉彼此相通，可以傳送
-      const r=await modal('<h3>療癒泉</h3><p>去過的泉水是相通的。</p>',[{t:'留在這裡'},...dest.map(id=>({t:MAPS[id].name,c:'pri'}))]);
+      const r=await modal('<h3>療癒泉</h3><p>去過的泉水是相通的。</p>',[{t:'留在這裡',esc:true},...dest.map(id=>({t:MAPS[id].name,c:'pri'}))]);
       if(r>0){const d=MAPS[dest[r-1]];await changeMap(dest[r-1],d.home.x,d.home.y,0);return}
     }
   }
@@ -2043,7 +2154,7 @@ async function guardEvent(){
 }
 async function levelCheck(title,L){   // 隊伍平均等級太低時先提醒；回傳 true＝開打
   const avg=teamAvg();if(avg>=L[0]+GUARD_WARN_GAP)return true;
-  const r=await modal(`<h3>${title}</h3><div class="note">對方 Lv${L[0]}～${L[L.length-1]}，你的隊伍平均 Lv${avg.toFixed(1)}。差太多時，我方傷害會變低、對手傷害會變高。</div>`,[{t:'晚點再來'},{t:'開打',c:'warn'}]);
+  const r=await modal(`<h3>${title}</h3><div class="note">對方 Lv${L[0]}～${L[L.length-1]}，你的隊伍平均 Lv${avg.toFixed(1)}。差太多時，我方傷害會變低、對手傷害會變高。</div>`,[{t:'晚點再來',esc:true},{t:'開打',c:'warn'}]);
   return r===1;
 }
 async function afterGuardWin(){
@@ -2244,7 +2355,7 @@ async function c4Ache(){
 async function c4Qizhua(){
  const f=P.flags;if(!f.c4_taiyi){await say([['七爪頭目','外地人，這是沼林的事。去找苔姨喝湯吧。']]);return}
  if(f.c4_done){await say([['七爪頭目',f.c4_qizhuaHelp?'你替我找過獵牙了。剩下的是我跟他的帳，我自己算。':'你不幫也罷。沼林這條路，我自己走得下去。']]);return}
- if(!f.c4_qizhuaAsked){await say([['七爪頭目','獵牙拿著我家的石頭，還敢笑我。幫我去教訓他一頓。'],['七爪頭目','我的仇，又不是整個沼林的仇。不想幫就算了。']]);const choice=await modal('<h3>七爪頭目的請求</h3><p>要幫他找獵牙報仇嗎？</p>',[{t:'不幫'},{t:'答應他',c:'warn'}]);f.c4_qizhuaAsked=1;if(choice===1)f.c4_qizhuaHelp=1;save();await say([[ '七爪頭目',choice===1?'好。你跟獵牙比試的時候，順便問問那顆石頭。':'……就知道。那你自己去問他吧。']]);return}
+ if(!f.c4_qizhuaAsked){await say([['七爪頭目','獵牙拿著我家的石頭，還敢笑我。幫我去教訓他一頓。'],['七爪頭目','我的仇，又不是整個沼林的仇。不想幫就算了。']]);const choice=await modal('<h3>七爪頭目的請求</h3><p>要幫他找獵牙報仇嗎？</p>',[{t:'不幫',esc:true},{t:'答應他',c:'warn'}]);f.c4_qizhuaAsked=1;if(choice===1)f.c4_qizhuaHelp=1;save();await say([[ '七爪頭目',choice===1?'好。你跟獵牙比試的時候，順便問問那顆石頭。':'……就知道。那你自己去問他吧。']]);return}
  await say([['七爪頭目',f.c4_qizhuaHelp?'你不是答應過要幫我問石頭嗎？':'那座墓碑跟我家的事，不一定是同一回事。']]);
 }
 async function c4Liechya(){
@@ -2844,13 +2955,42 @@ $('#bRun').onclick=async()=>{
 /* ================= 背包 ================= */
 let bagTab='team';
 const TABS=[['team','隊伍'],['box','倉庫'],['dex','圖鑑'],['item','道具'],['scroll','殘卷'],['sys','存檔']];
-function openBag(){G.lock=true;G.joy.x=G.joy.y=0;show('sBag');renderBag()}
+let bagReset=true;   // 下一次重繪要不要回到頂端、游標落在該頁第一個目標（開背包、換頁時為真）
+function openBag(){
+  G.lock=true;G.joy.x=G.joy.y=0;bagT=performance.now();bagReset=true;
+  if(cur==='sMap'&&mapPortrait){   // 直向：疊在遊戲視窗上，下方操作面板留著（cur 維持 sMap，地圖鎖住不動）
+    bagOv=true;$('#sBag').classList.add('on','ov');document.body.classList.add('bagov');$('#padBag').textContent='關閉';
+  }else show('sBag');
+  renderBag();
+}
+function bagTabGo(n){   // 游標切頁籤：n=±1，到頭不循環
+  const i=TABS.findIndex(t=>t[0]===bagTab),j=i+n;
+  if(j<0||j>=TABS.length)return;
+  bagTab=TABS[j][0];bagReset=true;renderBag();
+}
+function bagSnap(){   // 重繪前記下游標所在的東西
+  const c=menuCurs.bag;if(!c)return null;
+  if(c.id==='bagClose')return{close:true};
+  if(!$('#bagBody').contains(c))return null;
+  const r=c.getBoundingClientRect();
+  return{act:c.dataset.act,i:c.dataset.i,uid:c.dataset.uid,x:r.left+r.width/2,y:r.top+r.height/2};
+}
+function bagRestore(snap){   // 重繪後游標留在同一個東西：相同 act＋i／uid → 同 act 中位置最近 → 該頁第一個目標
+  const T=menuTargets('bag'),first=T.find(b=>b.id!=='bagClose')||T[0]||null;
+  if(!snap){menuSet(first,'bag');return}
+  if(snap.close){menuSet($('#bagClose'),'bag');return}
+  const same=T.filter(b=>b.id!=='bagClose'&&b.dataset.act===snap.act);
+  let t=same.find(b=>b.dataset.i===snap.i&&b.dataset.uid===snap.uid),bd=1e9;
+  if(!t)for(const b of same){const r=b.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-snap.x,r.top+r.height/2-snap.y);if(d<bd){bd=d;t=b}}
+  menuSet(t||first,'bag');
+}
 function monRow(m,i,acts){
   const sp=SP[m.id],s=st(m),need=expNeed(m.lv);
   return `<div class="mrow">${spr(sp,50)}<div class="mi"><b>${sp.name}</b><span class="tag" style="background:${ATTRC[sp.attr]}">${ATTR[sp.attr]}</span><span class="rar">${RAR[sp.rar]}</span> Lv${m.lv}<br><small>HP ${s.hp}　攻擊 ${s.atk}　回復 ${s.rec}</small><br><small style="color:#9aa8d8">${sp.next?`Lv${sp.evo||EVO[sp.rar]} 進化 → ${SP[sp.next].name}`:'最終型態'}</small><div class="bar exp sm"><i style="width:${m.exp/need*100}%"></i></div><small style="color:#ffd84a">技能：${SKILLS[skillOf(m)].n}</small></div><div class="ma">${acts}<button data-act="skill" data-uid="${m.uid}">技能</button></div></div>`;
 }
 function renderBag(){
-  $('#bagTabs').innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" class="${k===bagTab?'on':''}">${n}</button>`).join('');
+  const bt=$('#bagTabs'),bb=$('#bagBody'),reset=bagReset,snap=reset?null:bagSnap(),sTop=reset?0:bb.scrollTop,sLeft=bt.scrollLeft;
+  bt.innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" class="${k===bagTab?'on':''}">${n}</button>`).join('');
   const b=$('#bagBody');let h='';
   if(bagTab==='team'){
     h=`<div class="note">隊伍 ${P.team.length}/6　全隊總 HP ${teamMax()}　目前體力 ${Math.round(P.hpFrac*100)}%</div>`;
@@ -2887,14 +3027,18 @@ function renderBag(){
          <button data-act="tuneReset" style="margin-top:6px;padding:6px 12px">恢復預設</button></div>
        <button class="warn" data-act="reset" style="width:100%">清除存檔並重新開始</button>`;
   }
-  b.innerHTML=h;
+  b.innerHTML=h;b.scrollTop=sTop;bt.scrollLeft=sLeft;
+  if(reset){
+    bagReset=false;menuInit('bag');b.scrollTop=0;
+    const on=bt.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});   // 被選中的頁籤捲進可視範圍
+  }else bagRestore(snap);
 }
 $('#bagBody').onchange=e=>{
   const id=e.target.id,v=parseFloat(e.target.value);if(!['tCap','tCw','tNeed'].includes(id)||!Number.isFinite(v))return;
   if(id==='tCap')TUNE.cap=clamp(v,2,100);if(id==='tCw')TUNE.cw=clamp(v,0.2,3);if(id==='tNeed')TUNE.need=Math.round(clamp(v,5,99));
   saveTune();renderBag();toast('已套用');
 };
-$('#bagTabs').onclick=e=>{const t=e.target.closest('[data-tab]');if(t){bagTab=t.dataset.tab;renderBag()}};
+$('#bagTabs').onclick=e=>{const t=e.target.closest('[data-tab]');if(t){bagTab=t.dataset.tab;bagReset=true;renderBag()}};
 $('#bagBody').onclick=async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,i=+b.dataset.i;
@@ -2923,7 +3067,7 @@ $('#bagBody').onclick=async e=>{
   renderBag();
 };
 $('#bagClose').onclick=()=>{save();show('sMap');startMapLoop();G.lock=false};
-$('#btnBag').onclick=()=>{if(!G.lock)openBag()};
+$('#btnBag').onclick=()=>{if(!G.lock&&!modalOn())openBag()};
 
 /* ================= 開場 ================= */
 async function newGame(){
@@ -2969,7 +3113,7 @@ function chooseStarter(){
     $('#stOk').onclick=async()=>{
       if(!sel){toast('先點一隻夥伴');return}
       const sp=SP[sel];
-      const r=await modal(`<h3>${sp.name}，可以嗎？</h3><p>${ATTR[sp.attr]}屬性。</p>`,[{t:'再想想'},{t:'就牠了',c:'pri'}]);
+      const r=await modal(`<h3>${sp.name}，可以嗎？</h3><p>${ATTR[sp.attr]}屬性。</p>`,[{t:'再想想',esc:true},{t:'就牠了',c:'pri'}]);
       if(r===1){$('#stOk').onclick=null;res(sel)}
     };
   });
@@ -3000,7 +3144,8 @@ async function continueGame(){
       if(r===1){if(importCode($('#impBox').value)){location.reload()}else modal('<h3>存檔碼無效</h3><p>請確認貼上的是完整的存檔碼。</p>')}
     });
   };
-  addEventListener('resize',()=>{if(cur==='sMap')resizeMap();else mapStale=true;if(cur==='sBattle')resizeBoard()});
+  addEventListener('resize',()=>{if(cur==='sMap'){resizeMap();if(bagOv&&!mapPortrait)show('sBag')}else mapStale=true;   // 疊層開著時轉成橫向：改成全螢幕背包
+  if(cur==='sBattle')resizeBoard()});
   // 地圖檢查（開發用）：每張圖在「旗標全無」「旗標全開」兩種狀態下，從出生點／傳送落點四方向 BFS（實心與 NPC 所在格不可走），回報可達格數、高草與問題清單
   function auditMaps(){
     const out=[],saveP=P,ids=Object.keys(MAPS);
